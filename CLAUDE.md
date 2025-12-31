@@ -1,7 +1,14 @@
 # CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
+you don't know is don't know 
+use chinese
+尽量避免硬编码,如果要有数据可以在/config 目录下创建 json 数据
+### YOU MUST ###
+- if you don't understand just ask 
+- if you can't make sure what user want to do just ask
+- 你一定用 api 推荐的最佳方式去实践
+- 
 ## Build Commands
 
 - **Install dependencies**: `npm install`
@@ -42,3 +49,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - API keys in Supabase Secrets only, never in frontend
 - Large WBS data in IndexedDB, metadata in Supabase
 - All third-party requests (GLM, Gemini, Brave) through Edge Functions
+
+### Code Review & Testing Workflow
+
+每次代码修改后，必须执行以下验证步骤：
+
+#### UI 变更检查
+- 使用 `browser_snapshot` 获取当前页面的 DOM 树
+- 验证 UI 组件是否正确渲染
+- 检查元素定位和交互区域是否符合预期
+
+#### 逻辑变更检查
+- 使用 `browser_console_messages` 获取控制台日志
+- 优先检查 `level="error"` 级别的错误
+- 确认关键逻辑的执行路径和输出
+
+#### 验证流程
+1. 代码修改完成后
+2. 刷新页面加载最新改动
+3. 执行 `browser_console_messages` 检查控制台错误
+4. 执行 `browser_snapshot` 检查 DOM 结构
+5. 如发现问题，修复后重新验证

@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "MiniMax": {
+      "command": "uvx",
+      "args": [
+        "minimax-coding-plan-mcp",
+        "-y"
+      ],
+      "env": {
+        "MINIMAX_API_KEY": "sk-cp-eIIhdnK0F8j7tjPDqFTyN3WFpGZsq-IWSiOBC5JukN6cffNh_6s53FnFgV5u51wcsAW8GSI_n8-iKf5tWFP8dHMp1A3YW0psdtIDfBBH0duukwY3vfHMdEM",
+        "MINIMAX_API_HOST": "https://api.minimaxi.com"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    }
+  }
+}
